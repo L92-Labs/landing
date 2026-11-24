@@ -134,7 +134,9 @@ img {
   }
 }
 
-/* Project grid */
+/* Project grid: three-up from 900px on six tracks, so a last row of two cards
+   splits the row (5, 8, 11 ... cards) instead of leaving a dead cell. A lone
+   trailing card (4, 7, 10 ...) keeps a plain third-width cell. */
 .projects {
   padding-block: var(--space-6) var(--space-16);
   display: grid;
@@ -144,7 +146,16 @@ img {
 
 @media (min-width: 900px) {
   .projects {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .card {
+    grid-column: span 2;
+  }
+
+  .card:nth-last-child(2):nth-child(3n + 1),
+  .card:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
   }
 }
 

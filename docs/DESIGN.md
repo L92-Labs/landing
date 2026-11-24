@@ -31,6 +31,9 @@ raw hex values.
 Single dark theme for v1 — no light mode toggle.
 
 ## 6. Components
+- `.projects`: product grid. One column under 900px, then three-up on six
+  tracks. When the last row would hold two cards (5, 8, 11 ... products) those
+  two split the row, so no dead cell. A lone trailing card keeps a plain cell.
 - `.card` — product card: screenshot (16:10, `object-fit: cover`, top-
   aligned) + body (title, one-liner, two links). Hover: lift 2px, border
   lightens. 150ms ease-out.
