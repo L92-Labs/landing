@@ -42,7 +42,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: var(--space-6);
+  padding-block: var(--space-4);
 }
 
 .brand {
@@ -74,16 +74,19 @@ img {
   color: var(--text);
 }
 
-/* Hero */
+/* Hero: org mark + statement, kept short so the first product row clears a
+   900px-tall viewport. Under 900px the nav already shows the mark, so the hero
+   drops its copy and stacks headline over lead. */
 .hero {
-  padding-block: var(--space-16) var(--space-12);
-  text-align: center;
+  padding-block: var(--space-8) var(--space-6);
 }
 
 .hero-logo {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto var(--space-6);
+  display: none;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero h1 {
@@ -91,7 +94,13 @@ img {
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0 0 var(--space-4);
-  background: linear-gradient(120deg, var(--text) 30%, var(--primary) 70%, var(--primary-2) 100%);
+  max-width: 46rem;
+  text-wrap: balance;
+}
+
+/* Brand gradient sits on the key phrase only, so it survives any line break. */
+.hero-accent {
+  background: linear-gradient(120deg, var(--primary), var(--primary-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -100,13 +109,34 @@ img {
 .hero p {
   color: var(--text-muted);
   font-size: 1.125rem;
-  max-width: 40rem;
-  margin: 0 auto;
+  max-width: 52rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .nav {
+    padding-block: var(--space-6);
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding-block: var(--space-12) var(--space-8);
+  }
+
+  .hero-logo {
+    display: block;
+    flex: none;
+    width: 96px;
+    height: 96px;
+  }
 }
 
 /* Project grid */
 .projects {
-  padding-block: var(--space-8) var(--space-16);
+  padding-block: var(--space-6) var(--space-16);
   display: grid;
   gap: var(--space-8);
   grid-template-columns: 1fr;

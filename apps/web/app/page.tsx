@@ -65,12 +65,17 @@ export default function Page() {
 
         <section className="hero">
           <img className="hero-logo" src="/logo.png" alt="L92 Labs" />
-          <h1>Cloudflare-native tools for AI agents</h1>
-          <p>
-            Small, sharp products that agents and the people who run them can
-            reach for directly — artifact hosting, web crawling, domain naming,
-            model routing, and webhook relay, all built on Cloudflare Workers.
-          </p>
+          <div className="hero-copy">
+            <h1>
+              Cloudflare-native tools for{" "}
+              <span className="hero-accent">AI agents</span>
+            </h1>
+            <p>
+              Small, sharp products that agents and the people who run them can
+              reach for directly — artifact hosting, web crawling, domain naming,
+              model routing, and webhook relay, all built on Cloudflare Workers.
+            </p>
+          </div>
         </section>
 
         <section className="projects">

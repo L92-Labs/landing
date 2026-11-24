@@ -34,8 +34,13 @@ Single dark theme for v1 — no light mode toggle.
 - `.card` — product card: screenshot (16:10, `object-fit: cover`, top-
   aligned) + body (title, one-liner, two links). Hover: lift 2px, border
   lightens. 150ms ease-out.
-- `.hero` — centered mark + gradient headline + one line of copy.
-- `.nav` / `.footer` — minimal, text links only.
+- `.hero`: org mark + statement lockup. Mark (96px) on the left, headline and
+  lead left-aligned beside it. The brand gradient sits on the key phrase only
+  (`.hero-accent`) so it survives any line break. Under 900px the mark is
+  hidden (the nav already carries it) and headline stacks over lead. Kept
+  short so the first product row clears a 900px-tall viewport.
+- `.nav` / `.footer`: minimal, text links only. Nav is 64px tall, 80px from
+  900px up.
 
 ## Rules
 - Only `brand.css` defines raw colors/fonts. Components use roles/scales.
