@@ -1,8 +1,8 @@
 type Project = {
   name: string;
   tagline: string;
-  href: string;
-  repo: string;
+  href?: string;
+  repo?: string;
   screenshot: string;
 };
 
@@ -20,23 +20,19 @@ const projects: Project[] = [
     tagline:
       "A Cloudflare-native scrape, crawl, map, and extract API with a public playground.",
     href: "https://crawl.l92-labs.com/playground",
-    repo: "https://github.com/L92-Labs/flarecrawl",
     screenshot: "/screenshots/flarecrawl-home.webp",
   },
   {
     name: "Domain Idea Agent",
     tagline:
       "Turn a one-line idea into ranked, available domain names and a brand kit — usable by humans and agents over MCP.",
-    href: "https://domainagent-web.loiu92.workers.dev",
-    repo: "https://github.com/L92-Labs/domain-idea-agent",
+    href: "https://domain-agent.l92-labs.com",
     screenshot: "/screenshots/domain-idea-agent-home.png",
   },
   {
     name: "AI Smart Router",
     tagline:
       "OpenAI-compatible routing that picks the cheapest eligible model per request — policy, experiments, and adaptive control on Cloudflare.",
-    href: "https://dev-ai-smart-router-web.yaoxin-yu-intelligent-technology.workers.dev",
-    repo: "https://github.com/L92-Labs/ai-smart-router",
     screenshot: "/screenshots/ai-smart-router-home.webp",
   },
   {
@@ -81,19 +77,31 @@ export default function Page() {
         <section className="projects">
           {projects.map((p) => (
             <article className="card" key={p.name}>
-              <a className="card-shot" href={p.href}>
-                <img src={p.screenshot} alt={`${p.name} screenshot`} />
-              </a>
+              {p.href ? (
+                <a className="card-shot" href={p.href}>
+                  <img src={p.screenshot} alt={`${p.name} screenshot`} />
+                </a>
+              ) : (
+                <div className="card-shot">
+                  <img src={p.screenshot} alt={`${p.name} screenshot`} />
+                </div>
+              )}
               <div className="card-body">
                 <h2>{p.name}</h2>
                 <p>{p.tagline}</p>
                 <div className="card-links">
-                  <a className="primary" href={p.href}>
-                    Open →
-                  </a>
-                  <a className="secondary" href={p.repo}>
-                    Source
-                  </a>
+                  {p.href ? (
+                    <a className="primary" href={p.href}>
+                      Open →
+                    </a>
+                  ) : (
+                    <span className="secondary">Private console</span>
+                  )}
+                  {p.repo && (
+                    <a className="secondary" href={p.repo}>
+                      Source
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
