@@ -45,6 +45,29 @@ const projects: Project[] = [
   },
 ];
 
+const openSourceTools = [
+  {
+    name: "db-mcp",
+    description: "Connect an assistant to Postgres or BigQuery.",
+    guide: "https://github.com/L92-Labs/db-mcp#quick-start-published-image",
+  },
+  {
+    name: "mail-mcp",
+    description: "Connect an assistant to an IMAP and SMTP mailbox.",
+    guide: "https://github.com/L92-Labs/mail-mcp#quick-start-build-with-docker",
+  },
+  {
+    name: "MyClip",
+    description: "Keep clipboard history locally on macOS or Linux.",
+    guide: "https://github.com/L92-Labs/myclip#quick-start",
+  },
+  {
+    name: "Gmail MCP",
+    description: "Set up the L92 Labs fork of the Gmail connector.",
+    guide: "https://github.com/L92-Labs/gmail-mcp#installation",
+  },
+];
+
 export default function Page() {
   return (
     <main>
@@ -102,6 +125,22 @@ export default function Page() {
                       Source
                     </a>
                   )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="projects" aria-label="Open-source tool quickstarts">
+          {openSourceTools.map(({ name, description, guide }) => (
+            <article className="card" key={name}>
+              <div className="card-body">
+                <h2>{name}</h2>
+                <p>{description}</p>
+                <div className="card-links">
+                  <a className="primary" href={guide} aria-label={`Quickstart for ${name}`}>
+                    Quickstart →
+                  </a>
                 </div>
               </div>
             </article>
