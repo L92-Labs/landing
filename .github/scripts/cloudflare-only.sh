@@ -3,8 +3,8 @@
 # Runs in CI (`.github/workflows/check.yml`). Exit non-zero on a violation.
 set -euo pipefail
 
-deny='^(@aws-sdk/|aws-sdk|@google-cloud/|firebase-admin|@azure-|azure-|aliyun|@opentelemetry.*aws|datadog|sentry.*for|@sentry/(?!node)|mongodb$|@elastic|stripe)' \
-  shopt -s globstar nullglob
+deny='^(@aws-sdk/|aws-sdk|@google-cloud/|firebase-admin|@azure-|azure-|aliyun|@opentelemetry.*aws|datadog|sentry.*for|@sentry/|mongodb$|@elastic|stripe)'
+shopt -s globstar nullglob
 violations=()
 for f in **/package.json; do
   # skip node_modules
@@ -12,6 +12,7 @@ for f in **/package.json; do
   # extract dependency names (keys of dependencies / devDependencies blocks)
   names=$(jq -r '(.dependencies // {}) + (.devDependencies // {}) | keys[]?' "$f" 2>/dev/null || true)
   for dep in $names; do
+    [[ "$dep" == "@sentry/node" ]] && continue
     if printf '%s\n' "$dep" | grep -Eq "$deny"; then
       violations+=("$f -> $dep")
     fi

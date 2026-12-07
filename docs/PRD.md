@@ -17,6 +17,7 @@ screenshot.
 ## Goals
 - One static page: hero (org mark + tagline) + a card per product (name,
   one-liner, screenshot, link to the live app, link to the repo).
+- Link to setup guides for public tools without product pages.
 - Fast, no client-side data fetching, no layout shift.
 
 ## Non-goals (v1)
