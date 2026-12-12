@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import "./brand.css";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "L92 Labs",
   description:
-    "L92 Labs — Cloudflare-native tools for AI agents: artifact hosting, web crawling, and domain naming.",
+    "Open-source developer tools from L92 Labs for AI agents, webhooks, clipboard history and MCP connections.",
   icons: {
     icon: "/favicon.png",
     apple: "/apple-touch-icon.png",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "L92 Labs",
     description:
-      "Cloudflare-native tools for AI agents: artifact hosting, web crawling, and domain naming.",
+      "Open-source developer tools from L92 Labs for AI agents, webhooks, clipboard history and MCP connections.",
     images: ["/logo.png"],
   },
 };
