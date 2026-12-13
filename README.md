@@ -1,7 +1,8 @@
 # landing
 
-The [L92 Labs](https://l92-labs.com) homepage. One static page: hero + a card
-per product, each linking to its live app and repo.
+The [L92 Labs](https://l92-labs.com) homepage. Browse six open-source repositories and four hosted tools.
+Select a row or card to see details. Press Escape to return to the same filter.
+With JavaScript disabled, the links go straight to GitHub or the hosted app.
 
 | | URL |
 |--|-----|
@@ -12,8 +13,8 @@ per product, each linking to its live app and repo.
 
 ```
 apps/web/            vinext App Router frontend — port 3001 (vinext default)
-  app/page.tsx        the whole page — product cards are a typed array here
-  app/brand.css        design tokens (palette/type/spacing)
+  app/page.tsx         header, hero and footer
+  app/directory.tsx    tools, filters and preview dialog
   app/globals.css      layout + component styles
   public/               logo, favicon, product screenshots
 docs/PRD.md           what this is, kept current

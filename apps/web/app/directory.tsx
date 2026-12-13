@@ -65,7 +65,7 @@ const repositories: Tool[] = [
     name: "myclip",
     repo: github + "myclip",
     screenshot: "/screenshots/myclip.png",
-    alt: "MyClip finding a clipboard entry by text in an image",
+    alt: "MyClip clipboard history with a launch checklist selected in the preview pane",
     details:
       "Find copied text and images in a local clipboard history on macOS or Linux. Search text inside screenshots without a cloud account.",
     description: "Keep clipboard history on your Mac or Linux machine.",
