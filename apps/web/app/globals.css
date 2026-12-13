@@ -177,12 +177,21 @@ button[aria-pressed="true"] {
 }
 .repo {
   display: grid;
-  grid-template-columns: 24% 1fr 14% 18px;
+  grid-template-columns: 76px minmax(135px, 18%) 1fr 12% 18px;
   align-items: center;
   border-top: 1px solid #ffffff26;
   padding: 18px 0;
   gap: 10px;
   font-size: 14px;
+}
+.repo img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid #ffffff26;
+  border-radius: 4px;
+}
+.repo:is(:hover, :focus-visible) img {
+  border-color: #ff793f;
 }
 .repo b {
   font: bold 16px monospace;
@@ -202,8 +211,14 @@ strong {
     width: 75%;
     margin: auto;
   }
+}
+@container (max-width: 760px) {
   .repo {
-    grid-template-columns: 1fr auto 18px;
+    grid-template-columns: 56px 1fr auto 14px;
+    gap: 6px 8px;
+  }
+  .repo b {
+    font-size: 14px;
   }
   .repo span {
     grid-row: 2;
@@ -282,4 +297,74 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid #ff793f;
   outline-offset: 3px;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  width: min(680px, 94vw);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  background: #191b1e;
+  color: #f4f4ef;
+  border: 1px solid #ffffff26;
+  border-radius: 10px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #08090ae0;
+}
+.details {
+  padding: 0 clamp(16px, 4vw, 28px) 24px;
+}
+.tool-heading,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+}
+.tool-heading {
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  padding: 12px 0;
+  background: #191b1e;
+}
+.tool-heading h2 {
+  font-size: clamp(20px, 4vw, 28px);
+  letter-spacing: -0.035em;
+}
+.tool-heading button {
+  flex: 0 0 44px;
+  height: 44px;
+  font-size: 28px;
+  line-height: 1;
+  border-radius: 50%;
+  background: #ffffff0d;
+}
+.tool-heading button:hover {
+  text-decoration: none;
+  color: #ff793f;
+}
+.details img {
+  max-height: 46dvh;
+  object-fit: contain;
+  background: #131415;
+  border-radius: 5px;
+}
+.details .tag {
+  color: #ff793f;
+  margin: 22px 0 8px;
+}
+.details p {
+  max-width: none;
+  font-size: 16px;
+}
+.actions {
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.actions a {
+  padding-block: 12px;
 }

@@ -1,38 +1,128 @@
 "use client";
-import { useState } from "react";
-const repositories = [
-  {
-    name: "agentdrop",
-    description: "Share files and live HTML previews from AI agents.",
-    category: "Agents",
-  },
-  {
-    name: "payetonhook",
-    description: "Test, relay and replay webhooks.",
-    category: "Dev tools",
-  },
+import { useEffect, useRef, useState } from "react";
+
+type Tool = {
+  name: string;
+  description: string;
+  category: string;
+  screenshot: string;
+  alt: string;
+  details: string;
+  href?: string;
+  repo?: string;
+};
+
+const github = "https://github.com/L92-Labs/";
+
+const agentdrop: Tool = {
+  name: "agentdrop",
+  repo: github + "agentdrop",
+  screenshot: "/screenshots/agentdrop-home.webp",
+  alt: "Agentdrop file hosting homepage",
+  details:
+    "Upload HTML, images, PDFs or video from an agent and share a preview link. You can also host Agentdrop on Cloudflare.",
+  href: "https://drop.l92-labs.com",
+  description: "Share files and live HTML previews from AI agents.",
+  category: "Agents",
+};
+
+const payetonhook: Tool = {
+  name: "payetonhook",
+  repo: github + "payetonhook",
+  screenshot: "/screenshots/payetonhook-home.png",
+  alt: "Payetonhook webhook relay homepage",
+  details:
+    "Capture incoming webhooks, inspect delivery attempts and replay failed requests against a local or hosted endpoint.",
+  href: "https://payetonhook.l92-labs.com",
+  description: "Test, relay and replay webhooks.",
+  category: "Dev tools",
+};
+
+const repositories: Tool[] = [
+  agentdrop,
+  payetonhook,
   {
     name: "db-mcp",
+    repo: github + "db-mcp",
+    screenshot: "/screenshots/db-mcp.svg",
+    alt: "Tool reference for schemas, columns and SQL queries",
+    details:
+      "Explore schemas, inspect tables and run SQL from an MCP client connected to Postgres, MySQL or BigQuery.",
     description: "Query Postgres and BigQuery from an assistant.",
     category: "MCP",
   },
   {
     name: "mail-mcp",
+    repo: github + "mail-mcp",
+    screenshot: "/screenshots/mail-mcp.svg",
+    alt: "Tool reference for mailbox search, reading and drafts",
+    details:
+      "Search across IMAP mailboxes, organize messages and save drafts. Enable SMTP sending when your assistant needs to reply.",
     description: "Read and send mail over IMAP and SMTP.",
     category: "MCP",
   },
   {
     name: "myclip",
+    repo: github + "myclip",
+    screenshot: "/screenshots/myclip.png",
+    alt: "MyClip finding a clipboard entry by text in an image",
+    details:
+      "Find copied text and images in a local clipboard history on macOS or Linux. Search text inside screenshots without a cloud account.",
     description: "Keep clipboard history on your Mac or Linux machine.",
     category: "Dev tools",
   },
   {
     name: "gmail-mcp",
+    repo: github + "gmail-mcp",
+    screenshot: "/screenshots/gmail-mcp.svg",
+    alt: "Tool reference for Gmail threads, messages, labels and drafts",
+    details:
+      "Connect multiple Gmail accounts to your assistant. Search threads, manage labels and choose whether the assistant can draft or send mail.",
     description: "Connect Gmail to an MCP client.",
     category: "MCP",
   },
 ];
+
+const hostedTools: Tool[] = [
+  { ...agentdrop, name: "Agentdrop" },
+  { ...payetonhook, name: "Payetonhook" },
+  {
+    name: "Flarecrawl",
+    category: "Dev tools",
+    description: "Try a crawl and inspect the data extracted from a page.",
+    details:
+      "Enter a URL in the playground to scrape a page, crawl a site or map its links. Inspect the response before integrating the API.",
+    href: "https://crawl.l92-labs.com/playground",
+    screenshot: "/screenshots/flarecrawl-home.webp",
+    alt: "Flarecrawl playground with URL input and crawl options",
+  },
+  {
+    name: "Domain Idea Agent",
+    category: "Agents",
+    description: "Turn a project idea into domain names and a brand kit.",
+    details:
+      "Describe your project to get a ranked shortlist of available domain names and a matching brand kit.",
+    href: "https://domain-agent.l92-labs.com",
+    screenshot: "/screenshots/domain-idea-agent-home.png",
+    alt: "Domain Idea Agent showing a generated brand concept",
+  },
+];
+
 export default function Directory() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState<Tool | null>(null);
+
+  useEffect(() => {
+    if (selected) dialog.current?.showModal();
+  }, [selected]);
+
+  function preview(tool: Tool, event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    setSelected(tool);
+  }
+
   const [filter, setFilter] = useState("All");
   const visible = repositories.filter(
     (repo) => filter === "All" || repo.category === filter,
@@ -59,14 +149,76 @@ export default function Directory() {
         <a
           className="repo"
           key={repo.name}
-          href={`https://github.com/L92-Labs/${repo.name}`}
+          href={repo.repo}
+          aria-haspopup="dialog"
+          onClick={(event) => preview(repo, event)}
         >
+          <img src={repo.screenshot} alt="" loading="lazy" />
           <b>{repo.name}</b>
           <span>{repo.description}</span>
           <small>{repo.category}</small>
-          <strong aria-hidden="true">↗</strong>
+          <strong aria-hidden="true">+</strong>
         </a>
       ))}
+      <nav id="hosted" aria-labelledby="hosted-title">
+        <h2 className="tag" id="hosted-title">
+          Hosted tools / {String(hostedTools.length).padStart(2, "0")}
+        </h2>
+        {hostedTools.map((tool) => (
+          <a
+            className="preview"
+            key={tool.name}
+            href={tool.href}
+            aria-haspopup="dialog"
+            onClick={(event) => preview(tool, event)}
+          >
+            <img src={tool.screenshot} alt="" loading="lazy" />
+            <b>{tool.name}</b>
+            <strong aria-hidden="true">+</strong>
+            <span>{tool.description}</span>
+          </a>
+        ))}
+      </nav>
+      <dialog
+        ref={dialog}
+        aria-labelledby="tool-title"
+        onClose={() => setSelected(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        {selected && (
+          <div className="details">
+            <div className="tool-heading">
+              <h2 id="tool-title">{selected.name}</h2>
+              <button
+                aria-label="Close preview"
+                onClick={() => dialog.current?.close()}
+              >
+                ×
+              </button>
+            </div>
+            <img src={selected.screenshot} alt={selected.alt} />
+            <div className="tag">{selected.category}</div>
+            <p>{selected.details}</p>
+            <div className="actions">
+              {selected.repo && (
+                <a className="cta" href={selected.repo}>
+                  GitHub repository ↗
+                </a>
+              )}
+              {selected.href && (
+                <a
+                  className={selected.repo ? undefined : "cta"}
+                  href={selected.href}
+                >
+                  Open tool ↗
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </dialog>
     </>
   );
 }
