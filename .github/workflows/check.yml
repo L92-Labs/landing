@@ -16,6 +16,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: typecheck
         run: pnpm -r typecheck
+      - run: node --test apps/web/scripts/github-metadata.test.mjs
       - run: pnpm build
       - name: Cloudflare-only dependency allowlist
         run: bash .github/scripts/cloudflare-only.sh

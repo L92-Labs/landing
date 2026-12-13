@@ -1,15 +1,17 @@
 # PRD — landing
 
 ## Vision
-The public homepage for L92 Labs: one page that shows what the org has shipped
-and links out to each product.
+The public homepage and project directory for L92 Labs show what the org has
+shipped and give each public tool a page people can share.
 
 ## Goals
-- Give developers a filterable directory of eleven public tools with direct GitHub links.
+- Give developers a filterable directory of eleven public tools with GitHub links in each preview and on each project page.
 - Show four hosted tools from the same list below the directory with local screenshots and direct links.
 - Render every repository initially without client data fetching.
 - Open a preview from each row or hosted card with a description, links and a gallery when distinct screenshots are available.
-- Show GitHub stars in the directory and link the latest published version from each preview when available. Refresh metadata at build time and keep the directory usable offline.
+- Show GitHub stars in the directory and link the latest published version from each preview when available. Refresh daily, skip unchanged releases and keep the directory usable offline.
+- Serve a readable, shareable page for each public tool at `/projects/<slug>`, with local screenshots, GitHub and hosted links, a canonical URL and a project-specific social image.
+- Link project pages in the initial homepage HTML and use the catalog to publish the XML sitemap.
 
 ## Non-goals
 No backend, CMS, storage, billing or authentication. Maintain the list in `apps/web/app/catalog.ts`.

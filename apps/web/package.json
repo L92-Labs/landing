@@ -7,7 +7,8 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "start": "wrangler dev --config dist/server/wrangler.json",
-    "deploy": "vinext-cloudflare deploy --config dist/server/wrangler.json",
+    "deploy": "node scripts/refresh-catalog.ts && pnpm run deploy:prepared && node scripts/check-live.mjs",
+    "deploy:prepared": "L92_USE_SNAPSHOT=1 vinext-cloudflare deploy --config dist/server/wrangler.json --warm-cache --warm-cache-target https://l92-labs.com",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -19,7 +20,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.72.2",
-    "@types/node": "22.20.8",
+    "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",

@@ -17,7 +17,7 @@ Browse [L92 Labs repositories](https://l92-labs.com/#repos) by category or try t
 
 ## Install and run
 
-Use Node.js 22 and pnpm 11.16.0, pinned in [`.mise.toml`](.mise.toml).
+Use Node.js 24 and pnpm 11.16.0, pinned in [`.mise.toml`](.mise.toml).
 
 ```bash
 git clone https://github.com/L92-Labs/landing.git
@@ -26,7 +26,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `http://localhost:3001/#repos`. Select **Agents**, open **agentdrop**, and use **Next** to see the file viewer and API reference. Press **Escape** to close the preview and return to the same filter. Without JavaScript, each row and card links directly to its repository or hosted tool.
+Open `http://localhost:3001/#repos`. Select **Agents**, open **agentdrop**, and use **Next** to see the file viewer and API reference. Press **Escape** to close the preview and return to the same filter. Without JavaScript, project rows open shareable pages such as [MyClip](https://l92-labs.com/projects/myclip). Hosted cards open the corresponding project page, which links to the live app.
 
 ```bash
 pnpm typecheck
@@ -43,3 +43,7 @@ pnpm build
 - [Worker configuration](apps/web/wrangler.jsonc) for `landing-page-l92-labs` and its `l92-labs.com` custom domain.
 
 The [deploy workflow](.github/workflows/deploy.yml) publishes changes from `main`. For an authorized manual deployment, authenticate to the Worker account and run `pnpm deploy`.
+
+The daily 05:17 UTC job compares public stars and release data with [the deployed catalog](https://l92-labs.com/catalog.json). Unchanged data skips deployment. A failed GitHub refresh leaves the current site in place. For local development, normal builds retain their offline fallback.
+
+Production deploys run one at a time. Vinext stages the Worker and warms its routes before switching traffic. A live check compares the catalog, verifies every row and loads the referenced JavaScript and CSS bundles. See [ADR-0008](docs/adr/0008-catalog-deployment.md).
