@@ -1,6 +1,6 @@
 # landing
 
-The [L92 Labs](https://l92-labs.com) homepage. Browse six open-source repositories and four hosted tools.
+The [L92 Labs](https://l92-labs.com) homepage. Browse open-source repositories and hosted tools.
 Select a row or card to see details. Press Escape to return to the same filter.
 With JavaScript disabled, the links go straight to GitHub or the hosted app.
 
