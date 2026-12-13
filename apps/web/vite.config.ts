@@ -16,6 +16,8 @@ export default defineConfig(async ({ command }) => ({
   define: command === "build"
     ? { __GITHUB_METADATA__: JSON.stringify(await metadata()) }
     : {},
+  // Vinext verifies Worker module reachability before promoting a staged build.
+  environments: { rsc: { build: { manifest: true } } },
   plugins: [
     vinext({
       cache: { cdn: cdnAdapter() },
