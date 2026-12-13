@@ -18,5 +18,7 @@ jobs:
         run: pnpm -r typecheck
       - run: node --test apps/web/scripts/github-metadata.test.mjs
       - run: pnpm build
+      - name: Verify Worker manifest for staged promotion
+        run: test -s apps/web/dist/server/.vite/manifest.json
       - name: Cloudflare-only dependency allowlist
         run: bash .github/scripts/cloudflare-only.sh
