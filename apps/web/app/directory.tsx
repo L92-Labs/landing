@@ -9,13 +9,15 @@ type Tool = {
   alt: string;
   details: string;
   href?: string;
-  repo?: string;
+  repo: string;
+  displayName?: string;
 };
 
 const github = "https://github.com/L92-Labs/";
 
 const agentdrop: Tool = {
   name: "agentdrop",
+  displayName: "Agentdrop",
   repo: github + "agentdrop",
   screenshot: "/screenshots/agentdrop-home.webp",
   alt: "Agentdrop file hosting homepage",
@@ -28,6 +30,7 @@ const agentdrop: Tool = {
 
 const payetonhook: Tool = {
   name: "payetonhook",
+  displayName: "Payetonhook",
   repo: github + "payetonhook",
   screenshot: "/screenshots/payetonhook-home.png",
   alt: "Payetonhook webhook relay homepage",
@@ -42,13 +45,23 @@ const repositories: Tool[] = [
   agentdrop,
   payetonhook,
   {
+    name: "mcpbridge",
+    repo: github + "mcpbridge",
+    screenshot: "/screenshots/mcpbridge.svg",
+    alt: "MCP bridge command options for local and remote servers",
+    details:
+      "Run a local stdio server over Streamable HTTP, SSE or WebSocket. Connect a remote HTTP or SSE server to a client that expects stdio. Both directions use the same Rust binary.",
+    description: "Bridge local and remote MCP servers.",
+    category: "MCP",
+  },
+  {
     name: "db-mcp",
     repo: github + "db-mcp",
     screenshot: "/screenshots/db-mcp.svg",
     alt: "Tool reference for schemas, columns and SQL queries",
     details:
       "Explore schemas, inspect tables and run SQL from an MCP client connected to Postgres, MySQL or BigQuery.",
-    description: "Query Postgres and BigQuery from an assistant.",
+    description: "Query Postgres, MySQL and BigQuery from an assistant.",
     category: "MCP",
   },
   {
@@ -65,7 +78,7 @@ const repositories: Tool[] = [
     name: "myclip",
     repo: github + "myclip",
     screenshot: "/screenshots/myclip.png",
-    alt: "MyClip finding a clipboard entry by text in an image",
+    alt: "MyClip clipboard history with a launch checklist selected in the preview pane",
     details:
       "Find copied text and images in a local clipboard history on macOS or Linux. Search text inside screenshots without a cloud account.",
     description: "Keep clipboard history on your Mac or Linux machine.",
@@ -81,13 +94,30 @@ const repositories: Tool[] = [
     description: "Connect Gmail to an MCP client.",
     category: "MCP",
   },
-];
-
-const hostedTools: Tool[] = [
-  { ...agentdrop, name: "Agentdrop" },
-  { ...payetonhook, name: "Payetonhook" },
   {
-    name: "Flarecrawl",
+    name: "kiss-review",
+    repo: github + "kiss-review",
+    screenshot: "/screenshots/kiss-review.svg",
+    alt: "Command options for previewing and exporting pull request reviews",
+    details:
+      "Review changes on GitHub, GitLab or GitLob with one model or a panel of reviewers. Preview findings locally, run a GitHub Action or connect a webhook.",
+    description: "Review pull requests with one or more AI models.",
+    category: "Dev tools",
+  },
+  {
+    name: "ai-smart-router",
+    repo: github + "ai-smart-router",
+    screenshot: "/screenshots/ai-smart-router-home.webp",
+    alt: "AI Smart Router model routing overview",
+    details:
+      "Send OpenAI-compatible requests to different providers. Set cost and latency preferences, compare model performance and test routing changes before rolling them out.",
+    description: "Route AI requests by cost, latency and model capabilities.",
+    category: "Agents",
+  },
+  {
+    name: "flarecrawl",
+    displayName: "Flarecrawl",
+    repo: github + "flarecrawl",
     category: "Dev tools",
     description: "Try a crawl and inspect the data extracted from a page.",
     details:
@@ -97,7 +127,9 @@ const hostedTools: Tool[] = [
     alt: "Flarecrawl playground with URL input and crawl options",
   },
   {
-    name: "Domain Idea Agent",
+    name: "domain-idea-agent",
+    displayName: "Domain Idea Agent",
+    repo: github + "domain-idea-agent",
     category: "Agents",
     description: "Turn a project idea into domain names and a brand kit.",
     details:
@@ -107,6 +139,9 @@ const hostedTools: Tool[] = [
     alt: "Domain Idea Agent showing a generated brand concept",
   },
 ];
+
+const hostedTools = repositories.filter((tool) => tool.href);
+const filters = ["All", ...new Set(repositories.map((tool) => tool.category))];
 
 export default function Directory() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -134,7 +169,7 @@ export default function Directory() {
           Repositories / {String(visible.length).padStart(2, "0")}
         </div>
         <nav aria-label="Filter repositories">
-          {["All", "Agents", "MCP", "Dev tools"].map((option) => (
+          {filters.map((option) => (
             <button
               key={option}
               aria-pressed={filter === option}
@@ -173,7 +208,7 @@ export default function Directory() {
             onClick={(event) => preview(tool, event)}
           >
             <img src={tool.screenshot} alt="" loading="lazy" />
-            <b>{tool.name}</b>
+            <b>{tool.displayName ?? tool.name}</b>
             <strong aria-hidden="true">+</strong>
             <span>{tool.description}</span>
           </a>
@@ -190,7 +225,7 @@ export default function Directory() {
         {selected && (
           <div className="details">
             <div className="tool-heading">
-              <h2 id="tool-title">{selected.name}</h2>
+              <h2 id="tool-title">{selected.displayName ?? selected.name}</h2>
               <button
                 aria-label="Close preview"
                 onClick={() => dialog.current?.close()}
@@ -202,19 +237,10 @@ export default function Directory() {
             <div className="tag">{selected.category}</div>
             <p>{selected.details}</p>
             <div className="actions">
-              {selected.repo && (
-                <a className="cta" href={selected.repo}>
-                  GitHub repository ↗
-                </a>
-              )}
-              {selected.href && (
-                <a
-                  className={selected.repo ? undefined : "cta"}
-                  href={selected.href}
-                >
-                  Open tool ↗
-                </a>
-              )}
+              <a className="cta" href={selected.repo}>
+                GitHub repository ↗
+              </a>
+              {selected.href && <a href={selected.href}>Open tool ↗</a>}
             </div>
           </div>
         )}

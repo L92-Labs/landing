@@ -5,8 +5,8 @@ The public homepage for L92 Labs: one page that shows what the org has shipped
 and links out to each product.
 
 ## Goals
-- Give developers a filterable directory of six public tools with direct GitHub links.
-- Show four hosted tools below the directory with local screenshots and direct links.
+- Give developers a filterable directory of eleven public tools with direct GitHub links.
+- Show four hosted tools from the same list below the directory with local screenshots and direct links.
 - Render every repository initially without client data fetching.
 - Open a preview from each row or hosted card with an image, description and available links.
 
