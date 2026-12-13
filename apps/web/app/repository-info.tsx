@@ -23,13 +23,13 @@ export function RepositoryRelease({
     <div className="tool-release">
       {release ? (
         <>
-          <a href={`${repo}/releases/tag/${encodeURIComponent(release.tag)}`}>
+          <a data-action="github" data-project={repo.split("/").at(-1)} href={`${repo}/releases/tag/${encodeURIComponent(release.tag)}`}>
             {release.prerelease ? "Latest prerelease" : "Latest release"} {release.tag} ↗
           </a>
           <time dateTime={release.date}>{releaseDate.format(new Date(release.date))}</time>
         </>
       ) : (
-        <a href={`${repo}/releases`}>GitHub releases ↗</a>
+        <a data-action="github" data-project={repo.split("/").at(-1)} href={`${repo}/releases`}>GitHub releases ↗</a>
       )}
     </div>
   );

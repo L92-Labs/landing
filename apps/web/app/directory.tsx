@@ -1,4 +1,5 @@
 "use client";
+import { count } from "./metrics";
 import { useEffect, useRef, useState } from "react";
 import { repositories, type Tool } from "./catalog";
 import { githubMetadata } from "./github-metadata";
@@ -23,6 +24,7 @@ export default function Directory() {
     event.preventDefault();
     setShotIndex(0);
     setSelected(tool);
+    count(tool.name, "preview");
   }
 
   const shots = selected?.screenshots ?? [];
@@ -135,10 +137,11 @@ export default function Directory() {
             <p>{selected.details}</p>
             <RepositoryRelease repo={selected.repo} release={release} />
             <div className="actions">
-              <a className="cta" href={selected.repo}>
+              {selected.demo && <a className="cta" data-action="demo" data-project={selected.name} href={selected.demo}>Try demo ↗</a>}
+              <a className={selected.demo ? undefined : "cta"} data-action="github" data-project={selected.name} href={selected.repo}>
                 GitHub repository ↗
               </a>
-              {selected.href && <a href={selected.href}>Open tool ↗</a>}
+              {selected.href && <a data-action="open" data-project={selected.name} href={selected.href}>Open tool ↗</a>}
               <a href={projectPath(selected.name)}>View project page</a>
             </div>
           </div>

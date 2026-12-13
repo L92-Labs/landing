@@ -46,3 +46,39 @@ test("production rejects malformed star counts", async (t) => {
   );
   await assert.rejects(loadGitHubMetadata(true), /Invalid star count/);
 });
+
+import { packages } from "../app/downloads.ts";
+import { quickStarts } from "../app/quick-starts.ts";
+import { validEvent } from "../app/events.ts";
+
+test("each project has a guide and two distinct related tools", () => {
+  const names = repositories.map((r) => r.name);
+  assert.deepEqual(Object.keys(quickStarts).sort(), names.sort());
+  for (const name of names) {
+    const { steps, related } = quickStarts[name];
+    assert.ok(steps.length >= 2);
+    assert.equal(new Set(related).size, 2);
+    assert.ok(related.every((slug) => names.includes(slug) && slug !== name));
+  }
+});
+
+test("download links require an uploaded asset for this release", async (t) => {
+  mockCatalog(t, () => Response.json([{
+    tag_name: "v1.2.3", published_at: "2026-12-10", prerelease: true,
+    assets: [
+      { name: "myclip-1.2.3-macos-universal.dmg", state: "uploaded" },
+      { name: "myclip-1.2.3-linux-amd64.deb", state: "starter" },
+      { name: "myclip-1.0.0-linux-amd64.deb", state: "uploaded" },
+    ],
+  }]));
+  const data = await loadGitHubMetadata(true);
+  assert.deepEqual(packages("myclip", data.myclip.release), [["macOS", "Universal DMG", "myclip-1.2.3-macos-universal.dmg"]]);
+  assert.deepEqual(packages("mcpbridge", data.mcpbridge.release), []);
+  assert.deepEqual(packages("myclip", undefined), []);
+});
+
+test("usage events allow only known actions and projects", () => {
+  assert.deepEqual(validEvent("myclip/download"), { project: "myclip", action: "download" });
+  for (const value of ["unknown/view", "home/demo", "myclip/download/user", "myclip/message", "toString/view"])
+    assert.equal(validEvent(value), undefined);
+});

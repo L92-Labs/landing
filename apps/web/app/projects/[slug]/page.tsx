@@ -1,3 +1,7 @@
+import { quickStarts } from "../../quick-starts";
+import { Metrics } from "../../metrics";
+import { Command, Downloads } from "../../start-controls";
+import { packages } from "../../downloads";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { repositories, type Tool } from "../../catalog";
@@ -65,10 +69,13 @@ function ProjectScreenshot({
 export default async function ProjectPage(props: ProjectPageProps) {
   const project = await getProject(props);
   const metadata = githubMetadata[project.name];
+  const guide = quickStarts[project.name];
+  const downloads = packages(project.name, metadata?.release).length > 0;
   const [cover, ...gallery] = project.screenshots;
 
   return (
     <main>
+      <Metrics project={project.name} />
       <section className="project-page">
         <header>
           <a className="brand" href="/">
@@ -87,14 +94,35 @@ export default async function ProjectPage(props: ProjectPageProps) {
             </div>
             <p>{project.details}</p>
             <div className="actions">
-              {project.href && <a className="cta" href={project.href}>Open tool ↗</a>}
-              <a className={project.href ? undefined : "cta"} href={project.repo}>
+              {downloads && <a className="cta" href="#downloads">Download ↓</a>}
+              {project.demo && <a className="cta" data-action="demo" href={project.demo}>Try demo ↗</a>}
+              {project.href && <a className={project.demo ? undefined : "cta"} data-action="open" href={project.href}>Open tool ↗</a>}
+              <a data-action="github" className={project.href || downloads ? undefined : "cta"} href={project.repo}>
                 GitHub repository ↗
               </a>
             </div>
             <RepositoryRelease repo={project.repo} release={metadata?.release} />
           </div>
           <ProjectScreenshot shot={cover} cover />
+        </div>
+        <div className="project-start">
+          <div>
+            <h2>Quick start</h2>
+            <ol>{guide.steps.map((step) => <li key={step}>{step.split("`").map((part, i) =>
+              i % 2 ? <code key={i}>{part}</code> : part
+            )}</li>)}</ol>
+            {guide.command && <Command project={project.name} command={guide.command} />}
+          </div>
+          <div>
+            <Downloads project={project.name} repo={project.repo} release={metadata?.release} />
+            <h2>Related tools</h2>
+            {guide.related.map((slug) => {
+              const tool = repositories.find((entry) => entry.name === slug);
+              return tool && <a key={slug} className="related" href={projectPath(slug)}>
+                <b>{tool.displayName ?? slug} →</b><p>{tool.description}</p>
+              </a>;
+            })}
+          </div>
         </div>
         {gallery.length > 0 && (
           <section className="project-gallery" aria-labelledby="project-gallery-title">
