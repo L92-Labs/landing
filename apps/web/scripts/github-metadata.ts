@@ -13,6 +13,7 @@ type Release = {
   draft: boolean;
   prerelease: boolean;
   published_at: string | null;
+  assets?: { name: string; state: string }[];
 };
 
 export async function loadGitHubMetadata(strict = false): Promise<GitHubMetadata> {
@@ -74,6 +75,9 @@ export async function loadGitHubMetadata(strict = false): Promise<GitHubMetadata
           tag: latest.tag_name,
           date: latest.published_at.slice(0, 10),
           prerelease: latest.prerelease,
+          ...(latest.assets?.length && ["myclip", "mcpbridge"].includes(name) ? {
+            assets: latest.assets.filter((asset) => asset.state === "uploaded").map((asset) => asset.name),
+          } : {}),
         };
       }
     } catch (error) {

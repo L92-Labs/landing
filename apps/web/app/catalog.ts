@@ -11,6 +11,7 @@ export type Tool = {
   screenshots: [Screenshot, ...Screenshot[]];
   details: string;
   href?: string;
+  demo?: string;
   repo: string;
   displayName?: string;
 };
@@ -41,6 +42,7 @@ const agentdrop: Tool = {
   details:
     "Upload HTML, images, PDFs or video from an agent and share a preview link. You can also host Agentdrop on Cloudflare.",
   href: "https://drop.l92-labs.com",
+  demo: "https://drop.l92-labs.com/demo",
   description: "Share files and live HTML previews from AI agents.",
   category: "Agents",
 };
@@ -64,6 +66,7 @@ const payetonhook: Tool = {
   details:
     "Capture incoming webhooks, inspect delivery attempts and replay failed requests against a local or hosted endpoint.",
   href: "https://payetonhook.l92-labs.com",
+  demo: "https://payetonhook.l92-labs.com/demo",
   description: "Test, relay and replay webhooks.",
   category: "Dev tools",
 };

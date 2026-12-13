@@ -4,6 +4,7 @@ export type RepositoryMetadata = {
     tag: string;
     date: string;
     prerelease: boolean;
+    assets?: string[];
   };
 };
 
@@ -27,7 +28,15 @@ export const fallbackMetadata: GitHubMetadata = {
     "release": {
       "tag": "v0.2.1",
       "date": "2026-12-13",
-      "prerelease": false
+      "prerelease": false,
+      "assets": [
+        "mcpbridge-aarch64-apple-darwin.tar.gz",
+        "mcpbridge-aarch64-unknown-linux-musl.tar.gz",
+        "mcpbridge-x86_64-apple-darwin.tar.gz",
+        "mcpbridge-x86_64-pc-windows-msvc.zip",
+        "mcpbridge-x86_64-unknown-linux-musl.tar.gz",
+        "SHA256SUMS"
+      ]
     }
   },
   "db-mcp": {
@@ -51,7 +60,18 @@ export const fallbackMetadata: GitHubMetadata = {
     "release": {
       "tag": "v0.1.1",
       "date": "2026-12-13",
-      "prerelease": true
+      "prerelease": true,
+      "assets": [
+        "myclip-0.1.1-linux-amd64.deb",
+        "myclip-0.1.1-linux-amd64.tar.gz",
+        "myclip-0.1.1-linux-arm64.deb",
+        "myclip-0.1.1-linux-arm64.tar.gz",
+        "myclip-0.1.1-macos-universal.dmg",
+        "myclip-0.1.1-macos-universal.zip",
+        "myclip-0.1.1-windows-amd64-setup.exe",
+        "myclip-0.1.1-windows-amd64.zip",
+        "SHA256SUMS"
+      ]
     }
   },
   "gmail-mcp": {

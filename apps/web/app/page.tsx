@@ -1,3 +1,4 @@
+import { Metrics } from "./metrics";
 import Directory from "./directory";
 
 export const metadata = {
@@ -7,6 +8,7 @@ export const metadata = {
 export default function Page() {
   return (
     <main>
+      <Metrics project="home" />
       <section>
         <header>
           <div className="brand">

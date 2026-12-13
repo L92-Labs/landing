@@ -13,11 +13,13 @@ shipped and give each public tool a page people can share.
 - Serve a readable, shareable page for each public tool at `/projects/<slug>`, with local screenshots, GitHub and hosted links, a canonical URL and a project-specific social image.
 - Link project pages in the initial homepage HTML and use the catalog to publish the XML sitemap.
 
+- Show setup steps, downloads where available, and related projects. Count aggregate visits and actions without visitor identifiers.
+
 ## Non-goals
-No backend, CMS, storage, billing or authentication. Maintain the list in `apps/web/app/catalog.ts`.
+No customer data store, CMS, billing or authentication. Maintain the list in `apps/web/app/catalog.ts`.
 
 ## Modules / resources in use
-None. This is a single Cloudflare Worker serving static assets + SSR shell
+Workers Analytics Engine records aggregate actions (ADR-0009). A single Cloudflare Worker serves static assets + SSR shell
 via vinext. See [ADR-0001](adr/0001-initial-architecture.md).
 
 ## Open questions
