@@ -1,51 +1,45 @@
-# landing
+# L92 Labs directory
 
-The [L92 Labs](https://l92-labs.com) homepage. Browse open-source repositories and hosted tools.
-Select a row or card to see details. Press Escape to return to the same filter.
-With JavaScript disabled, the links go straight to GitHub or the hosted app.
+[![Live site](https://img.shields.io/badge/site-l92--labs.com-e85b24)](https://l92-labs.com)
+[![Build and typecheck](https://github.com/L92-Labs/landing/actions/workflows/check.yml/badge.svg)](https://github.com/L92-Labs/landing/actions/workflows/check.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-| | URL |
-|--|-----|
-| **Prod** | https://l92-labs.com |
-| **Worker** | `landing-page-l92-labs` (named to avoid clashing with the unrelated `yaoxinyu-landing-page` Worker already on this account) |
+Browse [L92 Labs repositories](https://l92-labs.com/#repos) by category or try the [hosted tools](https://l92-labs.com/#hosted). Each repository lists its GitHub stars. Open a preview for screenshots, release details and links to GitHub and the hosted tool, where available.
 
-## Layout
+![L92 Labs homepage with repository filters and GitHub star counts](docs/screenshots/directory.webp)
 
-```
-apps/web/            vinext App Router frontend — port 3001 (vinext default)
-  app/page.tsx         header, hero and footer
-  app/directory.tsx    tools, filters and preview dialog
-  app/globals.css      layout + component styles
-  public/               logo, favicon, product screenshots
-docs/PRD.md           what this is, kept current
-docs/adr/             architecture decisions (see 0001 for why this is
-                      frontend-only, no infra)
-```
+<details>
+<summary>Agentdrop preview</summary>
 
-See [ADR-0001](docs/adr/0001-initial-architecture.md) for why this repo has
-no `apps/api`, no Terraform, and no Cloudflare resource modules — it's a
-static page with nothing to store.
+![Agentdrop preview with screenshot navigation and a GitHub release link](docs/screenshots/preview.webp)
 
-## Getting started
+</details>
+
+## Install and run
+
+Use Node.js 22 and pnpm 11.16.0, pinned in [`.mise.toml`](.mise.toml).
 
 ```bash
-pnpm install
-pnpm dev   # http://localhost:3001
+git clone https://github.com/L92-Labs/landing.git
+cd landing
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## Deploy
+Open `http://localhost:3001/#repos`. Select **Agents**, open **agentdrop**, and use **Next** to see the file viewer and API reference. Press **Escape** to close the preview and return to the same filter. Without JavaScript, each row and card links directly to its repository or hosted tool.
 
 ```bash
-cd apps/web
-pnpm deploy   # wrangler deploy via vinext-cloudflare, targets the account
-              # selected by `wrangler login` / CLOUDFLARE_API_TOKEN
+pnpm typecheck
+pnpm build
 ```
 
-No `.env.infra`, no Terraform apply — there's nothing to provision. The
-custom hostname (`l92-labs.com`) is a Workers Custom Domain, declared in
-`apps/web/wrangler.jsonc` (`routes: [{ pattern: "l92-labs.com", custom_domain:
-true }]`) — Cloudflare manages the DNS record and certificate.
+`pnpm build` refreshes public GitHub metadata. Set `GH_TOKEN` for a higher GitHub API rate limit or run `L92_GITHUB_OFFLINE=1 pnpm build` to use the checked-in snapshot. Local development and builds with unavailable GitHub data also use the snapshot. See [ADR-0006](docs/adr/0006-preview-galleries-and-github-metadata.md).
 
-## License
+## Source and deployment
 
-MIT — same as the other L92 Labs repos.
+- [Catalog](apps/web/app/catalog.ts) for repository entries and screenshot paths.
+- [Directory](apps/web/app/directory.tsx) for filters and preview interactions.
+- [Public screenshots](apps/web/public/screenshots) for the directory images.
+- [Worker configuration](apps/web/wrangler.jsonc) for `landing-page-l92-labs` and its `l92-labs.com` custom domain.
+
+The [deploy workflow](.github/workflows/deploy.yml) publishes changes from `main`. For an authorized manual deployment, authenticate to the Worker account and run `pnpm deploy`.

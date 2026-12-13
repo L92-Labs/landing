@@ -8,10 +8,11 @@ and links out to each product.
 - Give developers a filterable directory of eleven public tools with direct GitHub links.
 - Show four hosted tools from the same list below the directory with local screenshots and direct links.
 - Render every repository initially without client data fetching.
-- Open a preview from each row or hosted card with an image, description and available links.
+- Open a preview from each row or hosted card with a description, links and a gallery when distinct screenshots are available.
+- Show GitHub stars in the directory and link the latest published version from each preview when available. Refresh metadata at build time and keep the directory usable offline.
 
 ## Non-goals
-No backend, CMS, storage, billing or authentication. Maintain the list in apps/web/app/directory.tsx.
+No backend, CMS, storage, billing or authentication. Maintain the list in `apps/web/app/catalog.ts`.
 
 ## Modules / resources in use
 None. This is a single Cloudflare Worker serving static assets + SSR shell

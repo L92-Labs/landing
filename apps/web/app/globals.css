@@ -149,9 +149,10 @@ strong {
   font-style: normal;
 }
 p,
-.repo span,
+.repo-description,
 .preview span,
 small,
+.tool-release time,
 footer {
   color: #b7b9b9;
 }
@@ -197,6 +198,11 @@ button[aria-pressed="true"] {
   font: bold 16px monospace;
   overflow-wrap: anywhere;
 }
+.repo-meta {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
 .repo:hover {
   background: #ffffff08;
   text-decoration: none;
@@ -221,9 +227,12 @@ strong {
   .repo b {
     font-size: 14px;
   }
-  .repo span {
+  .repo-description {
     grid-row: 2;
     grid-column: 1/-1;
+  }
+  .repo-meta {
+    justify-items: end;
   }
   .line {
     display: block;
@@ -331,6 +340,7 @@ dialog::backdrop {
   justify-content: space-between;
   position: sticky;
   top: 0;
+  z-index: 1;
   padding: 12px 0;
   background: #191b1e;
 }
@@ -350,19 +360,63 @@ dialog::backdrop {
   text-decoration: none;
   color: #ff793f;
 }
-.details img {
+.tool-screenshot {
+  margin: 0;
+}
+.tool-screenshot img {
   max-height: 46dvh;
   object-fit: contain;
   background: #131415;
   border-radius: 5px;
 }
-.details .tag {
+.tool-screenshot:has(figcaption) img {
+  aspect-ratio: 16 / 10;
+}
+.screenshot-controls {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.screenshot-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  justify-self: start;
+  font-size: 13px;
+}
+.screenshot-controls button:last-child {
+  justify-self: end;
+}
+.screenshot-caption {
+  display: grid;
+  font-size: 13px;
+  text-align: center;
+}
+.screenshot-caption small {
+  font-variant-numeric: tabular-nums;
+}
+.tool-meta,
+.tool-release {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.tool-meta {
+  margin: 16px 0 8px;
+}
+.tool-meta .tag {
   color: #ff793f;
-  margin: 22px 0 8px;
 }
 .details p {
   max-width: none;
   font-size: 16px;
+}
+.tool-release {
+  margin-top: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 .actions {
   margin-top: 22px;
