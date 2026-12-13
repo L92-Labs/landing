@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import { siteName, siteOrigin } from "./site";
+
+const description =
+  "Open-source developer tools from L92 Labs for AI agents, webhooks, clipboard history and MCP connections.";
 
 export const metadata: Metadata = {
-  title: "L92 Labs",
-  description:
-    "Open-source developer tools from L92 Labs for AI agents, webhooks, clipboard history and MCP connections.",
+  metadataBase: new URL(siteOrigin),
+  title: siteName,
+  description,
   icons: {
     icon: "/favicon.png",
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "L92 Labs",
-    description:
-      "Open-source developer tools from L92 Labs for AI agents, webhooks, clipboard history and MCP connections.",
+    type: "website",
+    siteName,
+    title: siteName,
+    description,
+    url: "/",
     images: ["/logo.png"],
   },
 };

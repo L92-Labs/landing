@@ -15,7 +15,7 @@ type Release = {
   published_at: string | null;
 };
 
-export async function loadGitHubMetadata(): Promise<GitHubMetadata> {
+export async function loadGitHubMetadata(strict = false): Promise<GitHubMetadata> {
   if (process.env.L92_GITHUB_OFFLINE === "1") return fallbackMetadata;
 
   // One time budget covers the listing and every release request.
@@ -36,7 +36,8 @@ export async function loadGitHubMetadata(): Promise<GitHubMetadata> {
   try {
     publicRepos = await get(`/orgs/${organization}/repos?type=public&per_page=100`);
     if (!Array.isArray(publicRepos)) throw new Error("Expected a repository list");
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     console.warn("GitHub repository listing unavailable. Using catalog snapshot.");
     return fallbackMetadata;
   }
@@ -47,8 +48,12 @@ export async function loadGitHubMetadata(): Promise<GitHubMetadata> {
   const entries = await Promise.all(repositories.map(async ({ name }) => {
     const snapshot = fallbackMetadata[name];
     const repo = publicReposByName.get(name);
+    if (!repo && strict) throw new Error(`Missing public repository: ${name}`);
     if (!repo) return [name, snapshot] as const;
 
+    if (strict && (!Number.isSafeInteger(repo.stargazers_count) || repo.stargazers_count < 0)) {
+      throw new Error(`Invalid star count for ${name}`);
+    }
     const metadata: RepositoryMetadata = {
       stars: Number.isSafeInteger(repo.stargazers_count) && repo.stargazers_count >= 0
         ? repo.stargazers_count
@@ -71,7 +76,8 @@ export async function loadGitHubMetadata(): Promise<GitHubMetadata> {
           prerelease: latest.prerelease,
         };
       }
-    } catch {
+    } catch (error) {
+      if (strict) throw error;
       console.warn(`GitHub releases unavailable for ${name}. Using catalog snapshot.`);
       metadata.release = snapshot?.release;
     }

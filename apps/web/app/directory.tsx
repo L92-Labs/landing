@@ -1,18 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { repositories, type Tool } from "./catalog";
-import { githubMetadata, type RepositoryMetadata } from "./github-metadata";
+import { githubMetadata } from "./github-metadata";
+import { RepositoryRelease, Stars } from "./repository-info";
+import { projectPath } from "./site";
 
 const hostedTools = repositories.filter((tool) => tool.href);
 const filters = ["All", ...new Set(repositories.map((tool) => tool.category))];
-const starCount = new Intl.NumberFormat("en");
-const releaseDate = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
-
-function Stars({ metadata }: { metadata?: RepositoryMetadata }) {
-  const count = metadata?.stars;
-  if (count === undefined) return null;
-  return <small>{starCount.format(count)} {count === 1 ? "star" : "stars"}</small>;
-}
 
 export default function Directory() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -66,7 +60,7 @@ export default function Directory() {
         <a
           className="repo"
           key={repo.name}
-          href={repo.repo}
+          href={projectPath(repo.name)}
           aria-haspopup="dialog"
           onClick={(event) => preview(repo, event)}
         >
@@ -88,7 +82,7 @@ export default function Directory() {
           <a
             className="preview"
             key={tool.name}
-            href={tool.href}
+            href={projectPath(tool.name)}
             aria-haspopup="dialog"
             onClick={(event) => preview(tool, event)}
           >
@@ -139,23 +133,13 @@ export default function Directory() {
               <Stars metadata={metadata} />
             </div>
             <p>{selected.details}</p>
-            <div className="tool-release">
-              {release ? (
-                <>
-                  <a href={`${selected.repo}/releases/tag/${encodeURIComponent(release.tag)}`}>
-                    {release.prerelease ? "Latest prerelease" : "Latest release"} {release.tag} ↗
-                  </a>
-                  <time dateTime={release.date}>{releaseDate.format(new Date(release.date))}</time>
-                </>
-              ) : (
-                <a href={`${selected.repo}/releases`}>GitHub releases ↗</a>
-              )}
-            </div>
+            <RepositoryRelease repo={selected.repo} release={release} />
             <div className="actions">
               <a className="cta" href={selected.repo}>
                 GitHub repository ↗
               </a>
               {selected.href && <a href={selected.href}>Open tool ↗</a>}
+              <a href={projectPath(selected.name)}>View project page</a>
             </div>
           </div>
         )}

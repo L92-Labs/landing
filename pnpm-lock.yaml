@@ -27,7 +27,7 @@ importers:
     dependencies:
       '@vinext/cloudflare':
         specifier: 1.5.1
-        version: 1.5.1(@cloudflare/vite-plugin@1.72.2(@types/node@22.20.8)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@22.20.8)))(vinext@1.4.8(@types/node@22.20.8)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))
+        version: 1.5.1(@cloudflare/vite-plugin@1.72.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@24.19.5)))(vinext@1.4.8(@types/node@24.19.5)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -36,17 +36,17 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-server-dom-webpack:
         specifier: 19.3.1
-        version: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8)))
+        version: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5)))
       vinext:
         specifier: 1.4.8
-        version: 1.4.8(@types/node@22.20.8)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))
+        version: 1.4.8(@types/node@24.19.5)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: 1.72.2
-        version: 1.72.2(@types/node@22.20.8)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@22.20.8))
+        version: 1.72.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@24.19.5))
       '@types/node':
-        specifier: 22.20.8
-        version: 22.20.8
+        specifier: 24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -55,19 +55,19 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))
       '@vitejs/plugin-rsc':
         specifier: 0.5.41
-        version: 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))
+        version: 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))
       typescript:
         specifier: 7.0.2
         version: 7.0.2
       vite:
         specifier: 8.4.2
-        version: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)
+        version: 8.4.2(@types/node@24.19.5)(esbuild@0.28.2)
       wrangler:
         specifier: 4.173.1
-        version: 4.173.1(@types/node@22.20.8)
+        version: 4.173.1(@types/node@24.19.5)
 
 packages:
 
@@ -669,8 +669,8 @@ packages:
   '@types/node@22.20.8':
     resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
 
-  '@types/node@22.9.0':
-    resolution: {integrity: sha512-vuyHg81vvWA1Z1ELfvLko2c8f34gyA0zaic0+Rllc5lbCnbSyuvb2Oxpm6TAUAC/2xZN3QGqxBNggD1nNR2AfQ==}
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
@@ -1621,11 +1621,11 @@ packages:
   undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
 
-  undici-types@6.19.8:
-    resolution: {integrity: sha512-ve2KP6f/JnbPBFyobGHuerC9g1FYGn/F8n1LWTwNxCEzd6IfqTwUQcNXgEtmmQ6DlRrC1hrSrBnCZPokRrDHjw==}
-
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
 
   undici@7.30.3:
     resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
@@ -1807,13 +1807,13 @@ snapshots:
     optionalDependencies:
       workerd: 1.20261208.1
 
-  '@cloudflare/vite-plugin@1.72.2(@types/node@22.20.8)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@22.20.8))':
+  '@cloudflare/vite-plugin@1.72.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@24.19.5))':
     dependencies:
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261208.1)
-      miniflare: 5.20261201.0-beta(@types/node@22.20.8)
+      miniflare: 5.20261201.0-beta(@types/node@24.19.5)
       unenv: 2.0.0-rc.24
-      vite: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)
-      wrangler: 4.173.1(@types/node@22.20.8)
+      vite: 8.4.2(@types/node@24.19.5)(esbuild@0.28.2)
+      wrangler: 4.173.1(@types/node@24.19.5)
       ws: 8.23.0
     transitivePeerDependencies:
       - '@types/node'
@@ -2175,7 +2175,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 22.9.0
+      '@types/node': 24.19.5
       form-data: 4.0.7
 
   '@types/node@18.19.130':
@@ -2186,9 +2186,9 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@22.9.0':
+  '@types/node@24.19.5':
     dependencies:
-      undici-types: 6.19.8
+      undici-types: 7.24.6
 
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
@@ -2200,7 +2200,7 @@ snapshots:
 
   '@types/ws@8.5.10':
     dependencies:
-      '@types/node': 22.9.0
+      '@types/node': 24.19.5
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -2278,30 +2278,30 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@vercel/og@1.0.3(@types/node@22.20.8)':
+  '@vercel/og@1.0.3(@types/node@24.19.5)':
     dependencies:
       '@resvg/resvg-wasm': 2.4.1
       satori: 0.33.5
     optionalDependencies:
-      sharp: 0.35.6(@types/node@22.20.8)
+      sharp: 0.35.6(@types/node@24.19.5)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vinext/cloudflare@1.5.1(@cloudflare/vite-plugin@1.72.2(@types/node@22.20.8)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@22.20.8)))(vinext@1.4.8(@types/node@22.20.8)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))':
+  '@vinext/cloudflare@1.5.1(@cloudflare/vite-plugin@1.72.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@24.19.5)))(vinext@1.4.8(@types/node@24.19.5)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))':
     dependencies:
       '@cloudflare/workers-response-store': 1.2.1
-      vinext: 1.4.8(@types/node@22.20.8)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))
+      vinext: 1.4.8(@types/node@24.19.5)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))
     optionalDependencies:
-      '@cloudflare/vite-plugin': 1.72.2(@types/node@22.20.8)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@22.20.8))
+      '@cloudflare/vite-plugin': 1.72.2(@types/node@24.19.5)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))(workerd@1.20261208.1)(wrangler@4.173.1(@types/node@24.19.5))
 
   '@vinext/types@1.0.2': {}
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)
+      vite: 8.4.2(@types/node@24.19.5)(esbuild@0.28.2)
 
-  '@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))':
+  '@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       es-module-lexer: 3.0.5
@@ -2313,10 +2313,10 @@ snapshots:
       srvx: 1.0.8
       strip-literal: 4.0.0
       turbo-stream: 3.2.1
-      vite: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)
-      vitefu: 1.1.4(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))
+      vite: 8.4.2(@types/node@24.19.5)(esbuild@0.28.2)
+      vitefu: 1.1.4(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))
     optionalDependencies:
-      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8)))
+      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5)))
 
   '@webassemblyjs/ast@1.14.1':
     dependencies:
@@ -2783,10 +2783,10 @@ snapshots:
     dependencies:
       mime-db: 1.52.0
 
-  miniflare@5.20261201.0-beta(@types/node@22.20.8):
+  miniflare@5.20261201.0-beta(@types/node@24.19.5):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
-      sharp: 0.35.6(@types/node@22.20.8)
+      sharp: 0.35.6(@types/node@24.19.5)
       undici: 7.30.3
       workerd: 1.20261201.1
       ws: 8.23.0
@@ -2796,12 +2796,12 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  miniflare@5.20261208.1(@types/node@22.20.8):
+  miniflare@5.20261208.1(@types/node@24.19.5):
     dependencies:
       '@cloudflare/workers-types': 5.20261208.1
       '@cspotcode/source-map-support': 0.8.1
       '@types/ws': 8.5.10
-      sharp: 0.35.6(@types/node@22.20.8)
+      sharp: 0.35.6(@types/node@24.19.5)
       undici: 7.30.3
       workerd: 1.20261208.1
       ws: 8.23.0
@@ -2812,18 +2812,18 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  minimizer-webpack-plugin@5.10.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))):
+  minimizer-webpack-plugin@5.10.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.4.0
       terser: 5.51.2
-      webpack: 5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))
+      webpack: 5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))
     optionalDependencies:
       esbuild: 0.28.2
       lightningcss: 1.33.0
       postcss: 8.5.34
-      sharp: 0.35.6(@types/node@22.20.8)
+      sharp: 0.35.6(@types/node@24.19.5)
 
   ms@2.1.3: {}
 
@@ -2876,13 +2876,13 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))):
+  react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))):
     dependencies:
       acorn-loose: 8.5.2
       neo-async: 2.6.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      webpack: 5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))
+      webpack: 5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))
       webpack-sources: 3.7.1
 
   react@19.3.1: {}
@@ -2944,7 +2944,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  sharp@0.35.6(@types/node@22.20.8):
+  sharp@0.35.6(@types/node@24.19.5):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -2975,7 +2975,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 22.20.8
+      '@types/node': 24.19.5
 
   source-map-js@1.3.0: {}
 
@@ -3052,9 +3052,9 @@ snapshots:
 
   undici-types@5.26.5: {}
 
-  undici-types@6.19.8: {}
-
   undici-types@6.21.0: {}
+
+  undici-types@7.24.6: {}
 
   undici@7.30.3: {}
 
@@ -3077,22 +3077,22 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  vinext@1.4.8(@types/node@22.20.8)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)):
+  vinext@1.4.8(@types/node@24.19.5)(@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(@vitejs/plugin-rsc@0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)):
     dependencies:
       '@unpic/react': 1.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@vercel/og': 1.0.3(@types/node@22.20.8)
+      '@vercel/og': 1.0.3(@types/node@24.19.5)
       '@vinext/types': 1.0.2
-      '@vitejs/plugin-react': 6.3.1(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))
+      '@vitejs/plugin-react': 6.3.1(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))
       ipaddr.js: 2.5.0
       magic-string: 0.30.21
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      vite: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)
+      vite: 8.4.2(@types/node@24.19.5)(esbuild@0.28.2)
       vite-plugin-commonjs: 0.10.4
       web-vitals: 4.2.4
     optionalDependencies:
-      '@vitejs/plugin-rsc': 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2))
-      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8)))
+      '@vitejs/plugin-rsc': 0.5.41(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))))(react@19.3.1)(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2))
+      react-server-dom-webpack: 19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5)))
     transitivePeerDependencies:
       - '@types/node'
       - next
@@ -3110,7 +3110,7 @@ snapshots:
       fast-glob: 3.3.3
       magic-string: 0.30.21
 
-  vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2):
+  vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3118,14 +3118,14 @@ snapshots:
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 24.19.5
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
-  vitefu@1.1.4(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)):
+  vitefu@1.1.4(vite@8.4.2(@types/node@24.19.5)(esbuild@0.28.2)):
     optionalDependencies:
-      vite: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)
+      vite: 8.4.2(@types/node@24.19.5)(esbuild@0.28.2)
 
   watchpack@2.5.2:
     dependencies:
@@ -3139,7 +3139,7 @@ snapshots:
 
   webpack-sources@3.7.1: {}
 
-  webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8)):
+  webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5)):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -3154,7 +3154,7 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.11
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.10.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8))(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@22.20.8)))
+      minimizer-webpack-plugin: 5.10.1(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5))(webpack@5.110.3(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@24.19.5)))
       neo-async: 2.6.2
       schema-utils: 4.4.0
       tapable: 2.3.3
@@ -3199,7 +3199,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261208.1
       '@cloudflare/workerd-windows-64': 1.20261208.1
 
-  wrangler@4.173.1(@types/node@22.20.8):
+  wrangler@4.173.1(@types/node@24.19.5):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261208.1)
@@ -3210,7 +3210,7 @@ snapshots:
       cloudflare: 5.2.0
       devtools-protocol: 0.0.1182435
       esbuild: 0.28.2
-      miniflare: 5.20261208.1(@types/node@22.20.8)
+      miniflare: 5.20261208.1(@types/node@24.19.5)
       path-to-regexp: 6.3.0
       undici: 8.13.1
       unenv: 2.0.0-rc.24

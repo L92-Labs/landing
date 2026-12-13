@@ -1,5 +1,9 @@
 import Directory from "./directory";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Page() {
   return (
     <main>

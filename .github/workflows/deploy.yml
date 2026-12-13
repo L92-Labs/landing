@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+
+concurrency:
+  group: landing-production
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -15,11 +21,23 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @landing/web deploy
+      - name: Refresh stars and releases
+        id: catalog
+        working-directory: apps/web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-catalog.ts
+      - name: Warm the staged Worker and promote it
+        if: steps.catalog.outputs.deploy == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter @landing/web run deploy:prepared
+      - name: Verify live catalog and assets
+        working-directory: apps/web
+        run: node scripts/check-live.mjs

@@ -16,3 +16,4 @@ build/
 .DS_Store
 *.log
 .claude/
+/apps/web/public/catalog.json

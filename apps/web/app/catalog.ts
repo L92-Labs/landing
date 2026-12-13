@@ -115,6 +115,7 @@ export const repositories: Tool[] = [
   },
   {
     name: "myclip",
+    displayName: "MyClip",
     repo: github + "myclip",
     screenshots: [
       {
@@ -163,6 +164,7 @@ export const repositories: Tool[] = [
   },
   {
     name: "ai-smart-router",
+    displayName: "AI Smart Router",
     repo: github + "ai-smart-router",
     screenshots: [
       {
