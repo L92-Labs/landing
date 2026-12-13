@@ -1,4 +1,5 @@
 import Directory from "./directory";
+
 export default function Page() {
   return (
     <main>
@@ -7,7 +8,8 @@ export default function Page() {
           <div className="brand">
             <i></i>L92 Labs
           </div>
-          <nav>
+          <nav aria-label="Main">
+            <a href="#hosted">Hosted tools</a>
             <a href="https://github.com/L92-Labs">GitHub ↗</a>
           </nav>
         </header>
@@ -31,13 +33,6 @@ export default function Page() {
           <img src="/modules.svg" width="400" height="340" alt="" />
         </div>
         <Directory />
-        <nav className="links" aria-label="Hosted tools">
-          <span>Hosted tools</span>
-          <a href="https://drop.l92-labs.com">Agentdrop ↗</a>
-          <a href="https://payetonhook.l92-labs.com">Payetonhook ↗</a>
-          <a href="https://crawl.l92-labs.com/playground">Flarecrawl ↗</a>
-          <a href="https://domain-agent.l92-labs.com">Domain Idea Agent ↗</a>
-        </nav>
         <footer>
           L92 Labs<a href="https://github.com/L92-Labs">View organization ↗</a>
         </footer>

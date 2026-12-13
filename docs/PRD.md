@@ -6,8 +6,9 @@ and links out to each product.
 
 ## Goals
 - Give developers a filterable directory of six public tools with direct GitHub links.
-- Keep hosted products accessible below the directory.
+- Show four hosted tools below the directory with local screenshots and direct links.
 - Render every repository initially without client data fetching.
+- Open a preview from each row or hosted card with an image, description and available links.
 
 ## Non-goals
 No backend, CMS, storage, billing or authentication. Maintain the list in apps/web/app/directory.tsx.
