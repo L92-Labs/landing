@@ -177,7 +177,7 @@ button[aria-pressed="true"] {
 }
 .repo {
   display: grid;
-  grid-template-columns: 76px minmax(135px, 18%) 1fr 12% 18px;
+  grid-template-columns: 76px minmax(168px, 19%) 1fr 12% 18px;
   align-items: center;
   border-top: 1px solid #ffffff26;
   padding: 18px 0;
@@ -195,6 +195,7 @@ button[aria-pressed="true"] {
 }
 .repo b {
   font: bold 16px monospace;
+  overflow-wrap: anywhere;
 }
 .repo:hover {
   background: #ffffff08;
@@ -228,6 +229,8 @@ strong {
     display: block;
   }
   .line nav {
+    flex-wrap: wrap;
+    column-gap: 6px;
     margin-top: 12px;
     justify-content: start;
   }
