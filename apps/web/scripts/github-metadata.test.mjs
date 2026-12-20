@@ -82,3 +82,18 @@ test("usage events allow only known actions and projects", () => {
   for (const value of ["unknown/view", "home/demo", "myclip/download/user", "myclip/message", "toString/view"])
     assert.equal(validEvent(value), undefined);
 });
+
+import { releaseFeed } from "../app/release-feed.ts";
+
+test("RSS orders releases, escapes text, labels previews and skips missing releases", () => {
+  const metadata = {
+    myclip: { release: { tag: "v2&<test>", date: "2026-12-13", prerelease: true } },
+    agentdrop: { release: { tag: "v1", date: "2026-11-20", prerelease: false } },
+  };
+  const feed = releaseFeed(metadata);
+  assert.equal(feed.split("<item>").length, 3);
+  assert.ok(feed.includes("v2&amp;&lt;test&gt; (preview)"));
+  assert.ok(feed.includes("/myclip/releases/tag/v2%26%3Ctest%3E"));
+  assert.ok(feed.indexOf("MyClip") < feed.indexOf("Agentdrop"));
+  assert.equal(feed, releaseFeed({ ...metadata, agentdrop: { ...metadata.agentdrop, stars: 8 } }));
+});
