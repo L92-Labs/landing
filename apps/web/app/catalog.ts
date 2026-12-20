@@ -25,7 +25,7 @@ const agentdrop: Tool = {
   screenshots: [
     {
       src: "/screenshots/agentdrop-home.webp",
-      alt: "Agentdrop file hosting homepage",
+      alt: "Agentdrop homepage with a setup prompt for coding agents",
       caption: "Homepage",
     },
     {
