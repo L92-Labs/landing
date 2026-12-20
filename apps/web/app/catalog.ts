@@ -30,12 +30,12 @@ const agentdrop: Tool = {
     },
     {
       src: "/screenshots/agentdrop-viewer.webp",
-      alt: "Agentdrop file viewer displaying a shared chart",
+      alt: "Agentdrop viewer displaying a shared weekly metrics chart",
       caption: "Shared file viewer",
     },
     {
       src: "/screenshots/agentdrop-api.webp",
-      alt: "Agentdrop API reference with file upload examples",
+      alt: "Agentdrop API reference with curl upload examples",
       caption: "API reference",
     },
   ],

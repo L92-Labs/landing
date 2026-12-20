@@ -11,7 +11,7 @@ Browse [L92 Labs repositories](https://l92-labs.com/#repos) by category or try t
 <details>
 <summary>Agentdrop preview</summary>
 
-![Agentdrop preview with screenshot navigation and a GitHub release link](docs/screenshots/preview.webp)
+![Agentdrop preview showing a shared weekly metrics chart and gallery controls](docs/screenshots/preview.webp)
 
 </details>
 
