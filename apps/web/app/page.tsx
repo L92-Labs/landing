@@ -2,7 +2,7 @@ import { Metrics } from "./metrics";
 import Directory from "./directory";
 
 export const metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": "/releases.xml" } },
 };
 
 export default function Page() {
@@ -40,7 +40,7 @@ export default function Page() {
         </div>
         <Directory />
         <footer>
-          L92 Labs<a href="https://github.com/L92-Labs">View organization ↗</a>
+          L92 Labs<a href="/releases.xml">Releases (RSS)</a><a href="https://github.com/L92-Labs">View organization ↗</a>
         </footer>
       </section>
     </main>

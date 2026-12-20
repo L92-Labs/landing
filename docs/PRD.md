@@ -15,6 +15,8 @@ shipped and give each public tool a page people can share.
 
 - Show setup steps, downloads where available, and related projects. Count aggregate visits and actions without visitor identifiers.
 
+- Offer RSS for recent releases and prepare launch drafts for human review after successful deployments.
+
 ## Non-goals
 No customer data store, CMS, billing or authentication. Maintain the list in `apps/web/app/catalog.ts`.
 

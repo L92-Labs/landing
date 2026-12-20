@@ -18,6 +18,11 @@ async function verify() {
   const html = await (await get("/")).text();
   assert.equal(html.match(/class="repo"/g)?.length, Object.keys(expected).length);
   const sitemap = await (await get("/sitemap.xml")).text();
+  const rss = await get("/releases.xml");
+  assert.match(rss.headers.get("content-type") ?? "", /application\/rss\+xml/);
+  const feed = await rss.text();
+  assert.ok(feed.includes("<channel>"));
+  assert.equal(feed.split("<item>").length - 1, Object.values(expected).filter((entry) => entry.release).length);
   for (const name of Object.keys(expected)) {
     const path = `/projects/${name}`;
     assert.ok(html.includes(`href="${path}"`), `Missing project link ${path}`);
