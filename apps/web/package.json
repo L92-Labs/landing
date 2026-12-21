@@ -16,17 +16,17 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-server-dom-webpack": "19.3.1",
-    "vinext": "1.4.8"
+    "vinext": "1.4.9"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.72.2",
     "@types/node": "24.19.5",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "@vitejs/plugin-rsc": "0.5.41",
-    "typescript": "7.0.2",
-    "vite": "8.4.2",
-    "wrangler": "4.173.1"
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "wrangler": "4.176.0"
   }
 }
